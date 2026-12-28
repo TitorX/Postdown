@@ -190,7 +190,7 @@ def parse_api(doc, api):
 def parse(in_file, out_file):
     doc = MDDoc()
 
-    with open(in_file) as f:
+    with open(in_file, encoding="utf-8-sig") as f:
         collection = json.load(f)
 
     # The basic info.
@@ -210,5 +210,5 @@ def parse(in_file, out_file):
             # there are no sub-folders, so the "folder" is the api
             parse_api(doc, folder)
 
-    with open(out_file, 'w+') as f:
+    with open(out_file, 'w+', encoding="utf-8") as f:
         f.write(doc.output())
